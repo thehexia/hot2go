@@ -41,6 +41,12 @@ What is left out on purpose, and what other code could be affected.
 | Check | Evidence | Result |
 |---|---|---|
 | <AC ID, or done check> | <command and output, or screenshot> | Pass / Fail / Not verified live |
+
+## How this was made
+- **Playbook:** <each one followed>
+- **Helper skills:** <each one used, and what it changed or found>
+- **Skipped:** <each playbook step or helper skill that applied but was not done in full, and why>
+- **Subagents:** <how many, and for what>
 ```
 
 - Be detailed enough that someone could rebuild the change from the requirements without reading the diff.
@@ -49,7 +55,8 @@ What is left out on purpose, and what other code could be affected.
 - Cover failures and limits in the acceptance criteria, not only the usual path.
 - List only the qualities the change affects. State targets it really has, and do not invent numbers.
 - For a refactoring, the requirements state what was kept.
-- For a tiny change, use only Why, What changed and Verification, a line or two each.
+- Fill in How this was made from what you did, not from what the playbook says. Reading a skill is not using it. Write "none" where that is true.
+- For a tiny change, use only Why, What changed, Verification and How this was made, a line or two each.
 - Put long logs in a comment and link to it. Leave out secrets and personal data.
 
 **Reply with:** the PR link, what it does, and anything not verified.
