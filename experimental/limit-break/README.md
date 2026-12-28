@@ -1,0 +1,84 @@
+# limit-break
+
+> **Experimental.** Expect the playbooks and names to change.
+
+Type `/lb3` with a goal. It picks the matching playbook, follows the same steps each time, and proves that the result works.
+
+```text
+/lb3 users get two notifications after a retry. find out why and fix it
+```
+
+It runs only when you type it.
+
+## Install
+
+Claude Code:
+
+```text
+/plugin install limit-break --marketplace thehexia/hot2go
+```
+
+Codex, from a clone of this repository:
+
+```bash
+./experimental/limit-break/install-codex.sh
+```
+
+This copies the skills to `~/.agents/skills`, so that you can type plain `$lb3` in any project. To put them in one project instead, give its folder: `install-codex.sh <project>/.agents/skills`.
+
+To update, pull and run it again. It replaces the skills it installed, including any edits you made to them, and stops if a different skill already has one of the names.
+
+You can install it as a Codex plugin instead, but Codex then puts the plugin's name in front: `$limit-break:lb3`. Use one or the other, or every skill shows up twice.
+
+```bash
+codex plugin marketplace add thehexia/hot2go
+codex plugin add limit-break@hot2go
+```
+
+## Playbooks
+
+| Kind | Playbooks |
+|---|---|
+| Coding | [Feature](skills/lb3/playbooks/feature.md), [Bug fix](skills/lb3/playbooks/bug-fix.md), [Refactoring](skills/lb3/playbooks/refactoring.md), [Prototype](skills/lb3/playbooks/prototype.md) |
+| Understanding | [Investigation](skills/lb3/playbooks/investigation.md), [Multi-phase plan](skills/lb3/playbooks/multi-phase-plan.md) |
+| Shipping | [Opening a PR](skills/lb3/playbooks/opening-a-pr.md), [Babysit](skills/lb3/playbooks/babysit.md), [Autonomous run](skills/lb3/playbooks/autonomous-run.md) |
+
+## Helper skills
+
+The playbooks use these, and you can call them yourself.
+
+| Skill | What it does |
+|---|---|
+| [`architect`](skills/architect/SKILL.md) | Compares two shapes for a change before any code |
+| [`interrogate`](skills/interrogate/SKILL.md) | Has fresh reviewers try to break a finished change |
+| [`how`](skills/how/SKILL.md) | Explains how code works |
+| [`why`](skills/why/SKILL.md) | Finds the recorded reasons behind it |
+| [`verify-setup`](skills/verify-setup/SKILL.md) | Creates a project skill that runs the real app and collects proof |
+
+## What to expect
+
+- **It opens PRs without asking.** It stops only before steps that cannot be undone, such as deploying or deleting data. It never merges.
+- **Subagents write the code** and the main agent reviews it. Tiny edits are made directly.
+- **The PR description is the spec.** It is written at the end and covers behavior, design, scope and evidence.
+- **If the app cannot be run, it builds a way to run it first,** in a separate PR.
+
+## Feedback
+
+When a skill does something wrong or could be better, run `/lb3-feedback <what happened>` (`$lb3-feedback` in Codex), best in the session where it happened.
+
+It finds the cause in the plugin's files, changes them in a temporary clone, and tests the new wording against the old. It then shows you the change and the pull request's text. Once you agree, it opens a pull request to `thehexia/hot2go`, using a fork if you have no write access.
+
+That repository is public. The skill leaves out details of your work, but check the text before you agree. It needs the [GitHub CLI](https://cli.github.com), signed in.
+
+## Agent support
+
+| Agent | Manifest | Command |
+|---|---|---|
+| Claude Code | [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) | `/lb3` |
+| Codex | [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) | `$lb3`, or `$limit-break:lb3` as a plugin |
+
+The skills are plain Markdown and name no tools or models. The one exception is [`agents.md`](skills/lb3/references/agents.md), which maps them to each agent. To support another agent, add its manifest and a column there.
+
+## Credits
+
+Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The text here is written from scratch.

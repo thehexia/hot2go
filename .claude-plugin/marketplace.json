@@ -1,5 +1,8 @@
 {
   "name": "hot2go",
   "owner": { "name": "hot2go" },
-  "plugins": [{ "name": "factory", "source": "./made-to-order", "description": "OpenSpec software factory" }]
+  "plugins": [
+    { "name": "factory", "source": "./made-to-order", "description": "OpenSpec software factory" },
+    { "name": "limit-break", "source": "./experimental/limit-break", "description": "Experimental. Playbooks for coding agents, started with /lb3" }
+  ]
 }
