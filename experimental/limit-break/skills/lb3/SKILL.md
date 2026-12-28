@@ -15,7 +15,7 @@ If no goal was given, ask for one and stop.
 
 1. Pick the playbook and read it in full. Read [references/agents.md](references/agents.md) before starting the first subagent.
 2. Open with a short message: the goal in your own words, the playbook, and the **done check**, which is something you can run or observe that passes or fails.
-3. Put the playbook's steps in your task list, if you have one, and work through them in order.
+3. Put the playbook's steps in your task list, if you have one, and work through them in order. Before the first change to a file, follow [Where to work](#where-to-work).
 
 | Playbook | Use it when |
 |---|---|
@@ -31,6 +31,15 @@ If no goal was given, ask for one and stop.
 
 When two fit, choose by what the user will get at the end. When none fits, say so, use the nearest one and name the steps you change. If the work turns out to be a different kind, say so and switch.
 
+## Where to work
+
+Other sessions may be using the user's checkout, so make changes in a worktree of your own. Work that only reads needs none.
+
+1. If this session already has its own worktree, stay in it. Otherwise create one, on a new branch from the up-to-date default branch, and run every later command there.
+2. To continue an existing branch or PR, put that branch in the worktree. If it is already checked out somewhere, or the goal needs uncommitted changes from the user's checkout, work where they are and say so.
+3. Install dependencies in the new worktree, since files that Git ignores are not copied. Ports, simulators and databases are still shared: use free ones, and stop only what you started.
+4. Leave the worktree in place at the end, since its PR may still need fixes. Tell the user where it is, and that `lb3 clean up worktrees` removes it after the merge.
+
 ## Rules
 
 - **The project's rules win.** Follow the repository's own instructions and conventions over this skill. Where your agent's permission rules are stricter than this skill, follow those.
@@ -44,7 +53,7 @@ When two fit, choose by what the user will get at the end. When none fits, say s
 
 ## Pausing
 
-Typing `lb3` is the user's go-ahead to create a branch, commit, push that branch and open a PR. Do not stop to ask about work that can be undone. Choose, then say what you chose and why.
+Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create a branch, commit, push that branch and open a PR. Do not stop to ask about work that can be undone. Choose, then say what you chose and why.
 
 Always stop and ask before:
 
@@ -62,7 +71,7 @@ Typing `lb3` is also the user's request to use subagents. You own the outcome: p
 
 - **A tiny change, you make yourself.** That means one or two files, an obvious edit and no design choice.
 - **Any other code change goes to a subagent.** Read its full diff and run the checks yourself. Its report is not proof.
-- Give each subagent the goal, the files in scope, the chosen shape, the done check, and the rules above that matter. It does not see this conversation.
+- Give each subagent the goal, the folder to work in, the files in scope, the chosen shape, the done check, and the rules above that matter. It does not see this conversation.
 - Run subagents in parallel only when they touch separate files. Otherwise run them one after another, or give each its own worktree.
 - Send a fix to a fresh subagent with the original brief and what went wrong, unless the first one holds state you need.
 - Choose a tier for each job:

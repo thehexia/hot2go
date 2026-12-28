@@ -17,7 +17,8 @@ A model the user or project names wins. If a setting is unavailable or rejected,
 | Need | Claude Code | Codex and others |
 |---|---|---|
 | Start a subagent | Agent tool | The subagent tool, if the session has one |
-| Separate checkout | `isolation: "worktree"` | `git worktree add` |
+| Own worktree for the session | `EnterWorktree`, which also moves the session there | `git worktree add`, then work in that folder |
+| Separate worktree for a subagent | `isolation: "worktree"` | `git worktree add` |
 | Track steps | The session's task list | The plan tool |
 | Wait for a long command | Run it in the background | Run it and wait, or check back at intervals |
 
