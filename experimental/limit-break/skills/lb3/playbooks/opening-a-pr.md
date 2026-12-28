@@ -19,9 +19,15 @@ The problem, and who has it.
 ## What changed
 The change in a few sentences, from the user's or caller's side.
 
-## Behavior
-### <Requirement: one thing that must be true>
+## Functional requirements
+### FR1. <One thing the change must do>
+<The rules in full: who or what triggers it, inputs, outputs, states, limits and errors.>
 - **Given** <starting state>, **when** <action>, **then** <observable result>
+
+## Non-functional requirements
+| ID | Quality | Requirement |
+|---|---|---|
+| NFR1 | <such as performance, security, privacy, reliability, compatibility, accessibility, observability, maintainability or cost> | <a limit or property someone can check> |
 
 ## Design and tradeoffs
 The chosen shape, the alternatives that were rejected, and why.
@@ -32,12 +38,14 @@ What is left out on purpose, and what other code could be affected.
 ## Verification
 | Check | Evidence | Result |
 |---|---|---|
-| <scenario or done check> | <command and output, or screenshot> | Pass / Fail / Not verified live |
+| <FR or NFR ID and scenario, or done check> | <command and output, or screenshot> | Pass / Fail / Not verified live |
 ```
 
-- Give every behavior scenario a row under Verification.
+- Be detailed enough that someone could rebuild the change from the requirements without reading the diff.
+- Give every scenario and non-functional requirement a row under Verification.
 - Cover failures and limits in the scenarios, not only the usual path.
-- For a refactoring, the scenarios state the behavior that was kept.
+- List only the qualities the change affects. State targets it really has, and do not invent numbers.
+- For a refactoring, the requirements state what was kept.
 - For a tiny change, use only Why, What changed and Verification, a line or two each.
 - Put long logs in a comment and link to it. Leave out secrets and personal data.
 
