@@ -18,8 +18,8 @@ OpenSpec was tried with 1.9.0 and 2.4.2.
 
 Install the plugin and connect Atlassian. Skip the last line if you already use the Atlassian connector from claude.ai.
 
-    claude plugin marketplace add thehexia/made-to-order
-    claude plugin install factory@made-to-order
+    claude plugin marketplace add thehexia/hot2go
+    claude plugin install factory@hot2go
     claude mcp add --scope user --transport http atlassian https://mcp.atlassian.com/v2/mcp
 
 Then start `claude` and sign in to Atlassian with `/mcp`. To share the plugin with everyone who works on a repository, run the
@@ -29,8 +29,8 @@ first two commands there with `--scope project` and commit `.claude/settings.jso
 
 Tried with 0.178.0, but not yet for a whole feature with a real model.
 
-    codex plugin marketplace add thehexia/made-to-order
-    codex plugin add factory@made-to-order
+    codex plugin marketplace add thehexia/hot2go
+    codex plugin add factory@hot2go
     codex mcp add atlassian --url https://mcp.atlassian.com/v2/mcp
     codex mcp login atlassian
 
@@ -60,6 +60,34 @@ your default branch, so those settings take effect. If you use both tools in one
 
 Both use the same skills, which name no tool as a requirement. Only the plugin manifests and the way `hooks/gate.py` words its answers
 differ. The rest of this page uses Claude Code's commands.
+
+## Moving from the old marketplace
+
+The plugin moved from `thehexia/made-to-order`, which is being deprecated, to `thehexia/hot2go`. The plugin is still called
+`factory`, but its marketplace is now `hot2go`. An install from `made-to-order` will not get updates made here, so switch each
+computer once. Finish or stop any running build first.
+
+Claude Code:
+
+    claude plugin uninstall factory@made-to-order
+    claude plugin marketplace remove made-to-order
+    claude plugin marketplace add thehexia/hot2go
+    claude plugin install factory@hot2go
+
+If you installed it for a repository with `--scope project`, run these in that repository, add `--scope project` to the
+`uninstall`, `marketplace add` and `install` commands, then commit `.claude/settings.json`. Others who work there get the
+change when they pull it; if `factory@hot2go` does not appear for them, they run the last two commands.
+
+Codex:
+
+    codex plugin remove factory@made-to-order
+    codex plugin marketplace remove made-to-order
+    codex plugin marketplace add thehexia/hot2go
+    codex plugin add factory@hot2go
+
+Then open `/hooks` and review and trust the plugin's three hooks again. **Until you do, nothing is gated.**
+
+Start a new session afterwards. Your repositories need no changes to `.factory.json`, OpenSpec files or Jira cards.
 
 ## Use, in any repository
 

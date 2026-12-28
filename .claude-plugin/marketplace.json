@@ -1,0 +1,5 @@
+{
+  "name": "hot2go",
+  "owner": { "name": "hot2go" },
+  "plugins": [{ "name": "factory", "source": "./made-to-order", "description": "OpenSpec software factory" }]
+}

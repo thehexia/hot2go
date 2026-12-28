@@ -1,5 +1,0 @@
-{
-  "name": "made-to-order",
-  "owner": { "name": "made-to-order" },
-  "plugins": [{ "name": "factory", "source": "./", "description": "OpenSpec software factory" }]
-}

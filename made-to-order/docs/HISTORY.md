@@ -7,7 +7,8 @@ Written 2026-12-27, at version 1.7.0.
 
 ## Where things stand
 
-- The factory is a plugin called `factory`, for Claude Code and Codex. This repository is also its marketplace, `made-to-order`.
+- The factory is a plugin called `factory`, for Claude Code and Codex. It lives in `made-to-order/` in the `hot2go` repository, whose root is its marketplace, `hot2go`.
+  It moved there from `thehexia/made-to-order`, which is to be deprecated.
 - It turns an idea into an OpenSpec proposal, the proposal into Jira cards, and each card into a checked, reviewed pull request.
 - 1.7.0 is on `master`. No pull requests are open.
 - It began in the owner's private `claudeflow` repository, which stopped at 1.3.0. All work happens here now.
@@ -114,18 +115,19 @@ Nothing else that was asked for is outstanding.
 
 ## Working on it
 
-Run these from the repository root, all before every commit:
+Run these from `made-to-order/`, all before every commit:
 
     python3 hooks/test_gate.py
     python3 hooks/test_factory.py
     python3 hooks/test_convert_tasks.py
     claude plugin test .
     claude plugin validate .
+    claude plugin validate ..
 
 - Put the same version in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`; a test compares them. New behavior is a minor
   version, a fix is a patch.
 - Change `Working rules` in all seven `skills/*/SKILL.md` files at once.
 - After a release, both tools need the plugin updated and a new session. Codex users also check `/hooks`.
-- This repository was made private on 2026-12-27, having been public before. Still keep private details out of files and commits. Commit with a GitHub no-reply address.
-- Push only `master` or a working branch. Never use `git push --all`, `--mirror` or `--tags` from the original clone: it also holds old
+- This repository is public, so keep private details out of files and commits. Commit with a GitHub no-reply address.
+- Push only `main` or a working branch. Never use `git push --all`, `--mirror` or `--tags` from the original clone: it also holds old
   history from the private repository.
