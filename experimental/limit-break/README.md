@@ -59,7 +59,7 @@ The playbooks use these, and you can call them yourself.
 
 - **It opens PRs without asking.** It stops only before steps that cannot be undone, such as deploying or deleting data. It never merges.
 - **Subagents write the code** and the main agent reviews it. Tiny edits are made directly.
-- **The PR description is the spec.** It is written at the end and covers functional and non-functional requirements, design, scope and evidence.
+- **The PR description is the spec.** It is written at the end and covers functional and non-functional requirements, acceptance criteria, design, scope and evidence.
 - **If the app cannot be run, it builds a way to run it first,** in a separate PR.
 
 ## Feedback
