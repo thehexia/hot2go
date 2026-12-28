@@ -15,6 +15,9 @@ import sys
 
 KEY = r"[A-Z][A-Z0-9]*-\d+"
 TASK = re.compile(r"^\s*[-*] \[([^\]\n]*)\]\s*(\d+(?:\.\d+)+)?", re.M)
+# A gap the reviewer found: `- [ ] 1.3 [review 1] what must hold (accepted: requirement or task; check: test)`
+REVIEW = re.compile(r"^\s*[-*] \[[^\]\n]*\]\s*(\d+(?:\.\d+)+)?\s*\[review\b\s*(\d*)\](.*)$", re.M)
+REVIEW_ROUNDS, GAPS_PER_ROUND = 3, 3
 EPIC = re.compile(rf"^\W*Epic:\W*({KEY})", re.M)
 
 
@@ -56,6 +59,7 @@ def groups(tasks):
             "done": sum(is_done(box) for box, _ in boxes),
             "total": len(boxes),
             "ids": [i for _, i in boxes if i],
+            "gaps": REVIEW.findall(section),
         }
 
 
@@ -107,6 +111,16 @@ def lint(proposal, tasks, found, at, project):
             if task in seen:
                 yield "tasks.md", f"task ID used twice: {task}"
             seen.add(task)
+        # Without limits, a reviewer can always find one more thing to want.
+        rounds = [number for _, number, _ in group["gaps"]]
+        for task, number, text in group["gaps"]:
+            name = f"review task {task or 'without an ID'}"
+            if not task or not re.search(r"\(accepted:\s*[^\s;)][^;\n]*;\s*check:\s*[^\s)].*\)\s*$", text):
+                yield "tasks.md", f"{name} must have an ID and end with `(accepted: ...; check: ...)`"
+            if not number or not 1 <= int(number) <= REVIEW_ROUNDS:
+                yield "tasks.md", f"{name} is not from review round 1 to {REVIEW_ROUNDS}"
+        for number in sorted({n for n in rounds if rounds.count(n) > GAPS_PER_ROUND}):
+            yield "tasks.md", f"more than {GAPS_PER_ROUND} tasks from review {number}: {group['group']}"
 
     carded = [g for g in found if g["key"]]
     keys = [g["key"] for g in carded]

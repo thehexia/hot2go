@@ -117,6 +117,28 @@ class Factory(unittest.TestCase):
                 self.assertEqual(lint.returncode, 1)
                 self.assertIn(want, lint.stdout)
 
+    def test_review_tasks_are_limited(self):
+        def problems(*lines):
+            self.change(tasks=TASKS.replace("- [ ] 2.1 c\n", "- [ ] 2.1 c\n" + "".join(f"- [ ] {line}\n" for line in lines)))
+            (feature,) = self.features()
+            self.assertEqual(feature["cards"][1]["total"], 1 + len(lines))
+            return "\n".join(feature["problems"])
+
+        good = "(accepted: Export invoices; check: tests/export.py (large file))"
+        self.assertEqual(problems(*(f"2.{n + 2} [review {n // 3 + 1}] holds {good}" for n in range(9))), "")
+        self.assertIn("more than 3 tasks from review 1", problems(*(f"2.{n} [review 1] holds {good}" for n in range(2, 6))))
+        for line, want in {
+            f"2.2 [review 4] holds {good}": "not from review round 1 to 3",
+            f"2.2 [review 0] holds {good}": "not from review round 1 to 3",
+            f"2.2 [review] holds {good}": "not from review round 1 to 3",
+            f"[review 1] holds {good}": "without an ID",
+            "2.2 [review 1] holds": "must have an ID and end with",
+            "2.2 [review 1] holds (accepted: Export invoices)": "must have an ID and end with",
+            "2.2 [review 1] holds (accepted: ; check: a test)": "must have an ID and end with",
+        }.items():
+            with self.subTest(line):
+                self.assertIn(want, problems(line))
+
     def test_questions_must_be_recorded_before_cards(self):
         none = TASKS.replace("Jira: FT-2\n", "").replace("Jira: FT-3\n", "")
         self.change(tasks=none)

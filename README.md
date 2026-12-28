@@ -104,6 +104,18 @@ The list runs without asking when it matches the one on GitHub's default branch,
 rules apply. Pushing a card that changes an existing list asks you first. Edits to the tests and scripts behind the
 list are left to the reviewer and to you.
 
+## Review rounds
+
+Before a card's pull request opens, a fresh reviewer checks it, and again after each round of fixes, until a round finds nothing to act
+on or five rounds have passed. In the first three it can also add up to three criteria a round, where the work falls short of something
+you accepted. Each needs a check that fails first, and becomes a task in the card's group:
+
+    - [x] 1.4 [review 1] Exports 10,000 rows without timing out (accepted: Export invoices; check: tests/export.test.ts)
+
+The pull request lists these under "Added in review". Ideas beyond what you accepted are not built; they go under "Suggested next".
+`factory.py lint` checks the format and the limits. That a gap is real, and that nothing you accepted was changed, is left to the
+reviewer and to you.
+
 ## Archiving
 
 A finished change is archived: OpenSpec merges its requirements into `openspec/specs/` and moves it to

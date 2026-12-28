@@ -67,9 +67,10 @@ reason to stop building. Run `factory:sync` once before picking the first card.
 4. Move the card, and the Epic if it has not started, to `started`. Then run `openspec-apply-change` for this
    change, limited to this card's task IDs: stop after them even though other tasks remain. Commit, then verify as described below.
 5. Have a fresh subagent review the diff against the card's base branch: `factory:reviewer` if it is there, otherwise a new one
-   told to follow `${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`. Give it the base branch, the card and its criteria.
+   told to follow `${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md`. Give it the base branch, the card, its criteria
+   and the round number, but not your own account of the work.
    Without subagents, ask the user to get the diff reviewed and tell you the result.
-   Fix real findings, commit and verify again. Stop after two review rounds and report what remains.
+   Handle what it reports as "Review rounds" below says, and repeat with a new reviewer until a round finds nothing to act on.
 6. Run `python3 -I "${CLAUDE_PLUGIN_ROOT}/hooks/factory.py" archive` alone. It archives the change, updating the
    main specs, only when every task is done on this branch, which is normally the last card. If it archives, stage
    and commit exactly the paths it prints. Never ask about it, and never archive any other way.
@@ -102,11 +103,31 @@ with `VERIFIED` for the committed code.
 Fix the code, never the check: do not edit `verify`, a check's script or its settings, or skip or loosen a test, to
 get a pass. If a check is wrong, or fails without this card's changes too, stop and say so.
 
+## Review rounds
+
+Each round is one fresh review. There are at most five: rounds 1 to 3 may add criteria, and 4 and 5 only look for problems.
+
+- **Problems:** fix the real ones.
+- **Gaps**, where the work falls short of something the user accepted. Take at most three a round, and for each:
+  1. Write a test for it that `verify` will run, and see it fail. If it passes, the gap is not real, so drop it. If it cannot be tested
+     automatically, follow the reviewer's steps and see it go wrong.
+  2. Add it to the end of the card's group in `tasks.md`, on one line with the next free ID, then build it and tick it:
+
+         - [ ] 1.4 [review 1] Exports 10,000 rows without timing out (accepted: Export invoices; check: tests/export.test.ts)
+
+     `accepted` names the requirement or task it sharpens. If there is none, it is a suggestion, not a gap.
+- **Suggestions**, meaning anything the user did not accept: do not build them. List them in the PR under `## Suggested next`.
+
+Never edit, loosen or remove an accepted requirement, scenario or task, or an earlier review task, to end the rounds. If one is wrong,
+that is a decision the spec does not answer. After changes, run `factory.py lint` the way step 1 runs `stage`, fix what it reports about
+review tasks, commit, verify, and start the next round. If problems or unticked review tasks remain after round 5, the review is
+unresolved: do not push, and report what remains. List the review tasks in the PR under `## Added in review`.
+
 ## After a card
 
 - With `all`, go on to the next card. Each still gets its own branch, review and PR.
   Stop the whole run, and say why and which cards remain, if the checks still fail, the reviewer's findings are
-  unresolved after two rounds, a push or PR fails,
+  unresolved after the last round, a push or PR fails,
   or the work needs a decision the spec does not answer. Never build on top of a card that failed.
   End with a table of cards, PR links and each PR's base.
 - Otherwise stop. If more cards remain, ask once whether to build all of them; if yes, continue as `all`.
@@ -115,7 +136,7 @@ get a pass. If a check is wrong, or fails without this card's changes too, stop 
 
 The user is away, so finish as many cards as can be finished well. These replace what is said above:
 
-- **A card whose code cannot be finished:** its checks still fail after three runs, findings remain after two review rounds, or its push
+- **A card whose code cannot be finished:** its checks still fail after three runs, its review is unresolved after the last round, or its push
   or PR fails. Commit what there is on its branch, do not push it, and set it aside with every card that depends on it. Go on with the
   others, on top of the last card that was finished. Stop only when no card is left or the cause would stop them all, such as no
   access to GitHub.
