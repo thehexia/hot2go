@@ -54,6 +54,31 @@ class Gate(unittest.TestCase):
                         self.assertEqual(self.decide(command, repo), want)
             self.assertEqual(self.decide("git push origin main", repo, {"FACTORY_UNATTENDED": "1"}), "deny")
 
+    def test_low_input_blocks_instead_of_asking(self):
+        with tempfile.TemporaryDirectory() as repo:
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=repo, check=True,
+                               capture_output=True, env={**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull})
+
+            def pushes(text):
+                pathlib.Path(repo, ".factory.json").write_text(text)
+                return self.decide("git push origin main", repo)
+
+            self.assertEqual(pushes('{"lowInput": true}'), "deny")  # not a git repository
+            for text in ("{}", '{"lowInput": false}', '{"lowInput": "true"}', "[]", "not json"):
+                with self.subTest(text):
+                    self.assertEqual(pushes(text), "ask")
+            self.assertEqual(self.decide("git push origin main", repo, {"FACTORY_UNATTENDED": "1"}), "deny")
+
+            git("init", "-b", "main")
+            self.assertEqual(pushes('{"lowInput": true}'), "deny")  # counts before it is merged
+            git("add", ".factory.json")
+            git("commit", "-m", "x")
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            self.assertEqual(pushes("{}"), "deny")  # editing it away here does not loosen the gate
+            self.assertEqual(self.decide("git push -u origin NZRO-2-login", repo), "allow")
+            self.assertEqual(self.decide("git reset --hard", repo), "ask")
+
     def test_codex(self):
         def codex(hook, command, cwd):
             event = {"hook_event_name": hook, "tool_name": "Bash", "cwd": cwd, "tool_input": {"command": command}}

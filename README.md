@@ -187,6 +187,7 @@ approval either, unless you also set `"jiraApproval": true`.
 
 - A card whose code cannot be finished (its checks or review still fail after a few tries) is set aside, not pushed, and so are the cards that depend on it. The rest go on.
 - Choices the spec left open are listed in the pull request under "Decided without you". Risky ones set the card aside instead.
+- Pushes and PRs outside the expected forms are blocked instead of asking you, in every session here. Run one yourself if you need it.
 - It never merges. Run `/factory:sync` after you have, to move the cards to Done.
 - If the run is cut short, `/factory:next` picks it up.
 
@@ -221,7 +222,8 @@ Create the cards first. Then, for one card per run:
       --permission-mode acceptEdits \
       --allowedTools "Skill" "Bash(git:*)" "Bash(gh pr create:*)" "Bash(gh stack link:*)"
 
-With `FACTORY_UNATTENDED=1`, pushes and PRs outside the expected forms are blocked outright.
+With `FACTORY_UNATTENDED=1`, pushes and PRs outside the expected forms are blocked outright. [Low input](#low-input) does the same, so
+there you can leave it out.
 Merging and other Atlassian writes stay blocked; card status moves are allowed, and so is creating issues if it
 [needs no approval](#creating-cards-without-approval). `Skill` lets the build
 run the OpenSpec and factory skills it depends on; without it the run stops. The `verify`

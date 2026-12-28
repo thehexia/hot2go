@@ -253,6 +253,21 @@ def unasked_creation(config, tool_input):
         return False
 
 
+def unattended(config):
+    """Nobody is there to ask about a push. This only tightens the gate, so low input in either copy is enough, merged or not."""
+    # Set by whoever launches one unattended run; a command the agent runs cannot set it for this hook.
+    if os.environ.get("FACTORY_UNATTENDED") == "1":
+        return True
+    ref = default_branch(config.parent)
+    for text in (config.read_text(), git(config.parent, "show", f"{ref}:./.factory.json") if ref else None):
+        try:
+            if json.loads(text or "").get("lowInput") is True:
+                return True
+        except (ValueError, AttributeError):
+            pass
+    return False
+
+
 def find_config(event):
     cwd = pathlib.Path(event.get("cwd") or ".").resolve()
     return next((d / ".factory.json" for d in (cwd, *cwd.parents) if (d / ".factory.json").is_file()), None)
@@ -284,8 +299,7 @@ def decide(event):
         return "allow", "Factory gate: expected factory command."
 
     outward = re.search(r"\bgit\b[^;&|\n]*\bpush\b|\bgh\b[^;&|\n]*\bpr\s+create\b|\bgh\s+stack\s+(link|push|submit|sync)\b", command)
-    # Set by whoever launches an unattended run; a command Claude runs cannot set it for this hook.
-    if outward and os.environ.get("FACTORY_UNATTENDED") == "1":
+    if outward and unattended(config):
         return "deny", ("Factory gate (unattended): run exactly `git push -u origin <KEY-123-slug>`, "
                         "`gh pr create ... --body-file <file>` or `gh stack link <PR numbers>`, alone, with no chaining or substitution.")
     if outward:
