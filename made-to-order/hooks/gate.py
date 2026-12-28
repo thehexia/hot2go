@@ -22,6 +22,7 @@ PLAIN = re.compile(r"[A-Za-z0-9 ._/:@,=+\-]*")
 QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
 CARD = r"[A-Z][A-Z0-9]*-\d+[A-Za-z0-9._-]*"
 SPEC = r"spec/[A-Za-z0-9._-]+"
+FEEDBACK = r"feedback/[A-Za-z0-9._-]+"
 
 
 def words(command):
@@ -253,11 +254,8 @@ def unasked_creation(config, tool_input):
         return False
 
 
-def unattended(config):
+def low_input(config):
     """Nobody is there to ask about a push. This only tightens the gate, so low input in either copy is enough, merged or not."""
-    # Set by whoever launches one unattended run; a command the agent runs cannot set it for this hook.
-    if os.environ.get("FACTORY_UNATTENDED") == "1":
-        return True
     ref = default_branch(config.parent)
     for text in (config.read_text(), git(config.parent, "show", f"{ref}:./.factory.json") if ref else None):
         try:
@@ -266,6 +264,19 @@ def unattended(config):
         except (ValueError, AttributeError):
             pass
     return False
+
+
+def feedback(argv):
+    """/factory:feedback's push or PR to the factory's own repository. The user started it, so low input asks instead of blocking."""
+    if not argv:
+        return False
+    if argv[:3] == ["gh", "pr", "create"]:
+        named = dict(zip(argv[3::2], argv[4::2]))
+        return (len(argv) == 13 and set(named) == {"--repo", "--base", "--head", "--title", "--body-file"}
+                and named["--repo"] == "thehexia/hot2go" and named["--base"] == "main"
+                and re.fullmatch(rf"([A-Za-z0-9-]+:)?{FEEDBACK}", named["--head"]) is not None)
+    return (len(argv) == 7 and argv[:2] == ["git", "-C"] and argv[2].startswith("/") and argv[3:5] == ["push", "-u"]
+            and argv[5] in ("origin", "fork") and re.fullmatch(FEEDBACK, argv[6]) is not None)
 
 
 def find_config(event):
@@ -299,8 +310,10 @@ def decide(event):
         return "allow", "Factory gate: expected factory command."
 
     outward = re.search(r"\bgit\b[^;&|\n]*\bpush\b|\bgh\b[^;&|\n]*\bpr\s+create\b|\bgh\s+stack\s+(link|push|submit|sync)\b", command)
-    if outward and unattended(config):
-        return "deny", ("Factory gate (unattended): run exactly `git push -u origin <KEY-123-slug>`, "
+    if outward and feedback(argv):
+        return "ask", "Factory gate: this publishes your feedback to the factory's public repository."
+    if outward and low_input(config):
+        return "deny", ("Factory gate (low input): run exactly `git push -u origin <KEY-123-slug>`, "
                         "`gh pr create ... --body-file <file>` or `gh stack link <PR numbers>`, alone, with no chaining or substitution.")
     if outward:
         return "ask", "Factory gate: this push or PR is not one of the expected forms."

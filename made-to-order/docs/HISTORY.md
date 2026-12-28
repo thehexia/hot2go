@@ -95,6 +95,15 @@ note and opened plain ones. The rule is now in the build skill. Each card is bas
 `gh stack link` is used with pull request numbers only, because given branches it would push and open pull requests without the checks.
 A single pull request per feature was suggested and turned down.
 
+### Feedback becomes a pull request here (1.10.0)
+`/factory:feedback` turns a complaint or idea into a change to this repository, from whichever repository the user is in. It works in a temporary
+clone, because an update overwrites the installed plugin. The user sees the full text first, since this repository is public and their work may
+not be. The gate recognizes its exact push and PR so that low input asks about them instead of blocking.
+
+### `FACTORY_UNATTENDED` removed (1.10.0)
+1.9.0 gave low input the same blocking and kept the variable only for scheduled runs in repositories without low input. The owner wanted one
+switch, so it is gone: unattended runs should use low input. Elsewhere the gate asks about an unexpected push or pull request.
+
 ## Not yet proven
 
 The scripts and gate have tests. What a model does with the skills is only known from real runs, and these have not been confirmed:
@@ -103,6 +112,7 @@ The scripts and gate have tests. What a model does with the skills is only known
 - the 1.4.1 question rule in Codex
 - `gh stack link` run by Codex (Claude Code has used the same command successfully)
 - the reviewer as a subagent in Codex
+- `/factory:feedback` from start to end, in either tool, and through a fork
 - continuing a stack after some of it has merged and GitHub has rebased the rest
 
 ## Open
@@ -128,7 +138,7 @@ Run these from `made-to-order/`, all before every commit:
   version, a fix is a patch.
 - The `hot2go` root has two marketplace files: `.claude-plugin/marketplace.json` for Claude Code and
   `.agents/plugins/marketplace.json` for Codex. Keep the marketplace name, plugin name and path the same in both.
-- Change `Working rules` in all seven `skills/*/SKILL.md` files at once.
+- Change `Working rules` in all eight `skills/*/SKILL.md` files at once.
 - After a release, both tools need the plugin updated and a new session. Codex users also check `/hooks`.
 - This repository is public, so keep private details out of files and commits. Commit with a GitHub no-reply address.
 - Push only `main` or a working branch. Never use `git push --all`, `--mirror` or `--tags` from the original clone: it also holds old

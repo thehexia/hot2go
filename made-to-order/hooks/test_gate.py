@@ -39,10 +39,10 @@ CASES = {
 
 
 class Gate(unittest.TestCase):
-    def decide(self, command, cwd, env=None):
+    def decide(self, command, cwd):
         event = {"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": command}}
         out = subprocess.run([sys.executable, "-I", GATE], input=json.dumps(event), text=True,
-                             capture_output=True, check=True, env={**os.environ, "FACTORY_UNATTENDED": "", **(env or {})}).stdout
+                             capture_output=True, check=True).stdout
         return json.loads(out)["hookSpecificOutput"]["permissionDecision"] if out else None
 
     def test_cases(self):
@@ -52,7 +52,6 @@ class Gate(unittest.TestCase):
                 for command in commands:
                     with self.subTest(command=command):
                         self.assertEqual(self.decide(command, repo), want)
-            self.assertEqual(self.decide("git push origin main", repo, {"FACTORY_UNATTENDED": "1"}), "deny")
 
     def test_low_input_blocks_instead_of_asking(self):
         with tempfile.TemporaryDirectory() as repo:
@@ -68,7 +67,6 @@ class Gate(unittest.TestCase):
             for text in ("{}", '{"lowInput": false}', '{"lowInput": "true"}', "[]", "not json"):
                 with self.subTest(text):
                     self.assertEqual(pushes(text), "ask")
-            self.assertEqual(self.decide("git push origin main", repo, {"FACTORY_UNATTENDED": "1"}), "deny")
 
             git("init", "-b", "main")
             self.assertEqual(pushes('{"lowInput": true}'), "deny")  # counts before it is merged
@@ -79,11 +77,27 @@ class Gate(unittest.TestCase):
             self.assertEqual(self.decide("git push -u origin NZRO-2-login", repo), "allow")
             self.assertEqual(self.decide("git reset --hard", repo), "ask")
 
+    def test_feedback_asks_in_low_input(self):
+        push = "git -C /tmp/x/hot2go push -u origin feedback/clearer-error"
+        pr = ('gh pr create --repo thehexia/hot2go --base main --head me:feedback/clearer-error '
+              '--title "Say why a push is blocked" --body-file /tmp/x/body.md')
+        with tempfile.TemporaryDirectory() as repo:
+            for text in ("{}", '{"lowInput": true}'):
+                pathlib.Path(repo, ".factory.json").write_text(text)
+                for command in (push, push.replace("origin", "fork"), pr, pr.replace("me:", "")):
+                    with self.subTest(command=command, settings=text):
+                        self.assertEqual(self.decide(command, repo), "ask")
+            for command in (push.replace("feedback/clearer-error", "main"), push + ":main", push + " --force", push + " && ls",
+                            push.replace("-C /tmp/x/hot2go ", ""), pr.replace("thehexia/hot2go", "other/repo"),
+                            pr.replace("me:feedback/", "me:"), pr + " --web"):
+                with self.subTest(command=command):
+                    self.assertEqual(self.decide(command, repo), "deny")
+
     def test_codex(self):
         def codex(hook, command, cwd):
             event = {"hook_event_name": hook, "tool_name": "Bash", "cwd": cwd, "tool_input": {"command": command}}
             out = subprocess.run([sys.executable, "-I", GATE, "codex"], input=json.dumps(event), text=True, capture_output=True,
-                                 check=True, env={**os.environ, "FACTORY_UNATTENDED": ""}).stdout
+                                 check=True).stdout
             if not out:
                 return None
             said = json.loads(out)["hookSpecificOutput"]

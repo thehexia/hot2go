@@ -105,6 +105,13 @@ Remove it with `git worktree remove` once the feature is merged.
 
 Each stage stops for you to accept, revise or pause, except the cards when they [need no approval](#creating-cards-without-approval). The `openspec-*` skills still work on their own.
 
+## Feedback
+
+When the factory does something wrong or could be better, run `/factory:feedback <what happened>`, best in the session where it happened.
+It finds the cause in the plugin's own files, shows you the change and the pull request's text, and, once you agree, makes and tests the change in a
+temporary clone and opens a pull request to `thehexia/hot2go`. Without write access there, it uses a fork in your account.
+That repository is public, so it leaves out details of your work; check the text before you agree. It never merges.
+
 ## Stage and lint
 
 `hooks/factory.py` decides what the skills used to work out from the files, so they and the pane agree.
@@ -215,7 +222,8 @@ approval either, unless you also set `"jiraApproval": true`.
 
 - A card whose code cannot be finished (its checks or review still fail after a few tries) is set aside, not pushed, and so are the cards that depend on it. The rest go on.
 - Choices the spec left open are listed in the pull request under "Decided without you". Risky ones set the card aside instead.
-- Pushes and PRs outside the expected forms are blocked instead of asking you, in every session here. Run one yourself if you need it.
+- Pushes and PRs outside the expected forms are blocked instead of asking you, in every session here, except those of
+  [`/factory:feedback`](#feedback), which still ask. Run one yourself if you need it.
 - It never merges. Run `/factory:sync` after you have, to move the cards to Done.
 - If the run is cut short, `/factory:next` picks it up.
 
@@ -244,14 +252,13 @@ cards to Done, and `build` runs it first. For other column names, set them in `.
 
 ## Unattended runs
 
-Create the cards first. Then, for one card per run:
+Turn on [low input](#low-input) and create the cards first. Then, for one card per run:
 
-    FACTORY_UNATTENDED=1 claude -p "/factory:build" \
+    claude -p "/factory:build <CARD-KEY>" \
       --permission-mode acceptEdits \
       --allowedTools "Skill" "Bash(git:*)" "Bash(gh pr create:*)" "Bash(gh stack link:*)"
 
-With `FACTORY_UNATTENDED=1`, pushes and PRs outside the expected forms are blocked outright. [Low input](#low-input) does the same, so
-there you can leave it out.
+Low input blocks pushes and PRs outside the expected forms instead of asking. Without a card key, it builds every remaining card in one run.
 Merging and other Atlassian writes stay blocked; card status moves are allowed, and so is creating issues if it
 [needs no approval](#creating-cards-without-approval). `Skill` lets the build
 run the OpenSpec and factory skills it depends on; without it the run stops. The `verify`
