@@ -126,6 +126,8 @@ Run these from `made-to-order/`, all before every commit:
 
 - Put the same version in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`; a test compares them. New behavior is a minor
   version, a fix is a patch.
+- The `hot2go` root has two marketplace files: `.claude-plugin/marketplace.json` for Claude Code and
+  `.agents/plugins/marketplace.json` for Codex. Keep the marketplace name, plugin name and path the same in both.
 - Change `Working rules` in all seven `skills/*/SKILL.md` files at once.
 - After a release, both tools need the plugin updated and a new session. Codex users also check `/hooks`.
 - This repository is public, so keep private details out of files and commits. Commit with a GitHub no-reply address.
