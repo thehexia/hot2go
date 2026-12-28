@@ -51,9 +51,21 @@ Other sessions may be using the user's checkout, so make changes in a worktree o
 - **Prove it on the real thing.** Run the app the way a user would. Compiling and passing tests are not enough on their own. An inconclusive check is not a pass.
 - **Report honestly.** Separate what you measured from what you inferred, and say what was not checked.
 
+## Splitting into PRs
+
+Before building, group the work into PRs and list them in your task list. For each, note which one it depends on, if any.
+
+- **One PR is one reviewable change.** It can be explained in a sentence, verified on its own, and leaves the project working if the next one never lands.
+- **Split by change, not by line count.** A long mechanical rename is one PR. A short diff that reshapes code and adds behavior is two.
+- **Separate** preparatory refactoring, each independently useful behavior, and unrelated fixes. Keep tests with the code they test.
+- **Order PRs so the sequence proves itself.** Remove before reshaping, and reshape before adding behavior.
+- **Stack only on what a PR needs.** Base it on the PR it builds on, otherwise on the default branch.
+- **Finish each PR before starting the next:** build, verify, open.
+- If one PR is right, say why in a line and carry on. Do not stop to ask about the split.
+
 ## Pausing
 
-Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create a branch, commit, push that branch and open a PR. Do not stop to ask about work that can be undone. Choose, then say what you chose and why.
+Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create branches, commit, push those branches and open PRs. Do not stop to ask about work that can be undone. Choose, then say what you chose and why.
 
 Always stop and ask before:
 
