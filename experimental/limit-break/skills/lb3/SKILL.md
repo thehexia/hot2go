@@ -44,7 +44,7 @@ Other sessions may be using the user's checkout, so make changes in a worktree o
 
 - **The project's rules win.** Follow the repository's own instructions and conventions over this skill. Where your agent's permission rules are stricter than this skill, follow those.
 - **Smallest change that meets the goal.** Prefer deleting to adding. No extra options, layers or guards for cases nobody has.
-- **Settle questions by running something.** Ask the user only about a preference or product choice that no test can answer.
+- **Settle questions by running something.** Ask the user only about a preference or product choice that no test can answer. When a goal leaves such choices open, or could mean different things, use `../lb3-charge/SKILL.md`.
 - **Shape before logic.** Name the data and who owns it before writing code. Give each piece of state one owner.
 - **Fix causes, not symptoms.** Trace a failure to the first place it goes wrong.
 - **Work in small units.** Verify and commit each one before starting the next.
@@ -65,7 +65,7 @@ Before building, group the work into PRs and list them in your task list. For ea
 
 ## Pausing
 
-Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create branches, commit, push those branches and open PRs. Do not stop to ask about work that can be undone. Choose, then say what you chose and why.
+Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create branches, commit, push those branches and open PRs. Do not stop to ask about work that can be undone, except for the questions `lb3-charge` finds before building. Choose, then say what you chose and why.
 
 Always stop and ask before:
 
