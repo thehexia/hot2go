@@ -55,6 +55,7 @@ The playbooks use these, and you can call them yourself.
 | [`how`](skills/how/SKILL.md) | Explains how code works |
 | [`why`](skills/why/SKILL.md) | Finds the recorded reasons behind it |
 | [`verify-setup`](skills/verify-setup/SKILL.md) | Creates a project skill that runs the real app and collects proof |
+| [`lb3-scholar`](skills/lb3-scholar/SKILL.md) | Proves one important property with a formal check, such as a TLA+ model, and leaves a project skill that reruns it |
 
 ## What to expect
 
@@ -65,6 +66,7 @@ The playbooks use these, and you can call them yourself.
 - **It splits large work into several PRs,** one reviewable change each, and stacks one on another only when it needs it.
 - **The PR description is the spec.** It is written at the end and covers functional and non-functional requirements, acceptance criteria, design, scope and evidence. It ends with how the change was made: the playbook, the helper skills, the steps that were skipped and the subagents.
 - **If the app cannot be run, it builds a way to run it first,** in a separate PR.
+- **Formal proofs are optional.** Run `/lb3-scholar <code or property>`, or leave it empty to have it find the riskiest target and check with you first. After that, `/lb3` reruns the check when a change touches the code it covers.
 
 ## Feedback
 

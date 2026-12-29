@@ -106,6 +106,13 @@ Before you change code, find out how to run the real thing:
 
 A tiny change that nobody can observe at runtime, such as a comment or a doc, needs none of this.
 
+## Formal checks
+
+A project may have `prove-*` skills beside its `verify-*` ones. Each covers named code with a formal check.
+
+- **If your change touches code that one covers,** run it as part of verifying. If the change alters what it describes, update it in the same PR, as `../lb3-scholar/SKILL.md` describes.
+- **If a change is risky in a way tests rarely reach,** such as concurrency, retries or a state machine, and nothing covers it, mention `lb3-scholar` once in your reply and name the property worth proving. Do not start one unless the goal asks for it.
+
 ## Feedback on this skill
 
 If the user is unhappy with how `lb3` itself worked, mention the `lb3-feedback` skill once. Do not start it for them.

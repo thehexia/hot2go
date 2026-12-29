@@ -4,7 +4,7 @@ You own what the reviewer reads. The PR description is the lasting record of the
 
 1. **Clean up.** Read the full diff against the branch it builds on. Remove debugging, leftovers and unrelated edits. If the diff holds more than one reviewable change, split it before opening. Never work on the default branch: move to a new one first.
 2. **Order the commits** so that each is one step and leaves the project working. Do not rewrite commits that others may have pulled.
-3. **Run the project's checks** and the done check one last time, on the final code.
+3. **Run the project's checks** and the done check one last time, on the final code. Include any [formal check](../SKILL.md#formal-checks) that covers what you changed.
 4. **Write the description** from the finished change, using the template below. Describe what the code does, not what you meant it to do. If a brief was agreed, start from it, and say where the result differs and which choices were assumptions. Follow the project's own PR template if it has one, and fit these sections into it.
 5. **Push and open it** ready for review, against the branch it builds on. Use the project's stacking tool if it has one. Open a draft only if the project asks for that or something is known to be unfinished.
 
