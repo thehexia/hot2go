@@ -51,6 +51,7 @@ The playbooks use these, and you can call them yourself.
 |---|---|
 | [`lb3-charge`](skills/lb3-charge/SKILL.md) | Interviews you about what to build and agrees on a short brief |
 | [`architect`](skills/architect/SKILL.md) | Compares two shapes for a change before any code |
+| [`arena`](skills/arena/SKILL.md) | Has several agents attempt the same task separately, then combines the best parts. `architect` uses it for large or contested designs |
 | [`interrogate`](skills/interrogate/SKILL.md) | Has fresh reviewers try to break a finished change |
 | [`how`](skills/how/SKILL.md) | Explains how code works |
 | [`why`](skills/why/SKILL.md) | Finds the recorded reasons behind it |
