@@ -39,7 +39,7 @@ If you cannot tell, say what you know. Do not guess at a fix.
 
 ## 3. Make the change
 
-Work on a branch named `lb3-feedback/<short-slug>` in the clone.
+Read `AGENTS.md` at the top of the clone first, and follow it. Your agent does not load it by itself, since the clone is not where this session started. Work on a branch named `lb3-feedback/<short-slug>` in the clone.
 
 - Make the smallest change that would have prevented the problem, for every project and every agent. Reword or remove a line before adding one.
 - Change the rule where it lives. Do not repeat it in several playbooks.
@@ -50,7 +50,7 @@ Work on a branch named `lb3-feedback/<short-slug>` in the clone.
 
 Then test it:
 
-1. **Replay the situation.** Give a fresh subagent the old skill files and a neutral version of the task, and give another the new files. Ask each what it would do at the step in question, without doing it. The old one should go wrong and the new one should not. If you cannot run this, or both behave the same, report that and do not claim that it is fixed.
+1. **Evaluate it** the way the clone's `AGENTS.md` requires. This comes before any PR. Use a neutral version of the user's situation as a case: the old files should go wrong and the new ones should not. If both behave the same, report that and do not claim that it is fixed.
 2. **Check the files.** Both `plugin.json` files parse, relative links resolve, and `claude plugin validate experimental/limit-break` passes if that command exists. If `install-codex.sh` changed, run it against a temporary folder.
 3. **Read each changed file** from start to end as the agent that has to follow it.
 

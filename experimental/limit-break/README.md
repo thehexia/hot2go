@@ -81,7 +81,7 @@ No playbook runs this one. Call it when you want it.
 
 When a skill does something wrong or could be better, run `/lb3-feedback <what happened>` (`$lb3-feedback` in Codex), best in the session where it happened.
 
-It finds the cause in the plugin's files, changes them in a temporary clone, and tests the new wording against the old. It then shows you the change and the pull request's text. Once you agree, it opens a pull request to `thehexia/hot2go`, using a fork if you have no write access.
+It finds the cause in the plugin's files, changes them in a temporary clone, and [evaluates](../../AGENTS.md#evaluate-skills-before-a-pr) the new wording against the old. It then shows you the change and the pull request's text. Once you agree, it opens a pull request to `thehexia/hot2go`, using a fork if you have no write access.
 
 That repository is public. The skill leaves out details of your work, but check the text before you agree. It needs the [GitHub CLI](https://cli.github.com), signed in.
 
