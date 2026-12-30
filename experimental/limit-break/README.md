@@ -58,6 +58,14 @@ The playbooks use these, and you can call them yourself.
 | [`verify-setup`](skills/verify-setup/SKILL.md) | Creates a project skill that runs the real app and collects proof |
 | [`lb3-scholar`](skills/lb3-scholar/SKILL.md) | Proves one important property with a formal check, such as a TLA+ model, and leaves a project skill that reruns it |
 
+### On its own
+
+No playbook runs this one. Call it when you want it.
+
+| Skill | What it does |
+|---|---|
+| [`lb3-meteor`](skills/lb3-meteor/SKILL.md) | Finds what a change could break outside its own diff, and proves the one fact that makes it safe |
+
 ## What to expect
 
 - **It asks before building only when it has to.** If your goal leaves a choice that only you can make, `/lb3` interviews you first. Otherwise it states its assumptions and starts. For a rough idea, run `/lb3-charge <idea>` yourself: it stops at the brief.
