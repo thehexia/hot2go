@@ -57,6 +57,7 @@ The playbooks use these, and you can call them yourself.
 | [`why`](skills/why/SKILL.md) | Finds the recorded reasons behind it |
 | [`verify-setup`](skills/verify-setup/SKILL.md) | Creates a project skill that runs the real app and collects proof |
 | [`lb3-scholar`](skills/lb3-scholar/SKILL.md) | Proves one important property with a formal check, such as a TLA+ model, and leaves a project skill that reruns it |
+| [`unslop`](skills/unslop/SKILL.md) | Rewrites text in plain words, without AI habits. `/lb3` writes its replies and PRs by the same rules |
 
 ### On its own
 
@@ -72,6 +73,7 @@ No playbook runs this one. Call it when you want it.
 - **It opens PRs without asking.** It stops only before steps that cannot be undone, such as deploying or deleting data. It never merges.
 - **It works in its own git worktree,** so your checkout stays as it is and several sessions can run at once. After the merge, `/lb3 clean up worktrees` removes the old ones.
 - **Subagents write the code** and the main agent reviews it. Tiny edits are made directly.
+- **It adds no code comments.** The reasons go in the commits and the PR. Comments that a tool or your project requires are the exception, and existing ones stay.
 - **It splits large work into several PRs,** one reviewable change each, and stacks one on another only when it needs it.
 - **The PR description is the spec.** It is written at the end and covers functional and non-functional requirements, acceptance criteria, design, scope and evidence. It ends with how the change was made: the playbook, the helper skills, the steps that were skipped and the subagents.
 - **If the app cannot be run, it builds a way to run it first,** in a separate PR.

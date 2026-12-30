@@ -13,7 +13,7 @@ If no goal was given, ask for one and stop.
 
 ## Start
 
-1. Pick the playbook and read it in full. Read [references/agents.md](references/agents.md) before starting the first subagent.
+1. Pick the playbook and read it in full. Read `../unslop/SKILL.md` too, since everything you write follows it. Read [references/agents.md](references/agents.md) before starting the first subagent.
 2. **Offer a plan first** when you are about to build and the goal looks like it needs several PRs. Ask this straight away, before you study the code or write anything: does the user want a [multi-phase plan](playbooks/multi-phase-plan.md) to review first, or should you start building? Recommend one and say why. Then wait for the answer. An agreed brief is not a plan, so still offer. Skip the offer when the user has already chosen, a plan exists, or the user is away or about to leave.
 3. Open with a short message: the goal in your own words, the playbook, and the **done check**, which is something you can run or observe that passes or fails.
 4. Put the playbook's steps in your task list, if you have one, and work through them in order. Before the first change to a file, follow [Where to work](#where-to-work).
@@ -47,9 +47,11 @@ Other sessions may be using the user's checkout, so make changes in a worktree o
 - **Smallest change that meets the goal.** Prefer deleting to adding. No extra options, layers or guards for cases nobody has.
 - **Settle questions by running something.** Ask the user only about a preference or product choice that no test can answer. When a goal leaves such choices open, or could mean different things, use `../lb3-charge/SKILL.md`.
 - **Shape before logic.** Name the data and who owns it before writing code. Give each piece of state one owner.
+- **No code comments.** Do not add any, doc comments included. Let names, types and tests carry the meaning. Anything a comment would have explained, above all why the code does something odd, goes in the commit message and the PR. The only exceptions are comments that a tool reads, such as lint directives and license headers, or that the project's rules require. Leave existing comments alone, unless your change makes one false: then correct or delete it.
 - **Fix causes, not symptoms.** Trace a failure to the first place it goes wrong.
 - **Work in small units.** Verify and commit each one before starting the next.
 - **Prove it on the real thing.** Run the app the way a user would. Compiling and passing tests are not enough on their own. An inconclusive check is not a pass.
+- **Write plainly.** Follow `../unslop/SKILL.md` in replies, plans, PR descriptions, commit messages, review replies and docs. Pass that on to a subagent that writes any of these.
 - **Report honestly.** Separate what you measured from what you inferred, and say what was not checked.
 
 ## Splitting into PRs
@@ -84,7 +86,7 @@ Typing `lb3` is also the user's request to use subagents. You own the outcome: p
 
 - **A tiny change, you make yourself.** That means one or two files, an obvious edit and no design choice.
 - **Any other code change goes to a subagent.** Read its full diff and run the checks yourself. Its report is not proof.
-- Give each subagent the goal, the folder to work in, the files in scope, the chosen shape, the done check, and the rules above that matter. It does not see this conversation.
+- Give each subagent the goal, the folder to work in, the files in scope, the chosen shape, the done check, and the rules above that matter, always including the one on code comments. It does not see this conversation.
 - Run subagents in parallel only when they touch separate files. Otherwise run them one after another, or give each its own worktree.
 - Send a fix to a fresh subagent with the original brief and what went wrong, unless the first one holds state you need.
 - Choose a tier for each job:

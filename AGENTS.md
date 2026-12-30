@@ -29,7 +29,7 @@ Run each case three times on the version from the base branch and three times on
 
 | Agent | How to run |
 |---|---|
-| Claude Code | `claude plugin eval <plugin folder> --case <case> --ablation none --threshold 0.6 --trust-plugin --no-publish`. Check out the base branch in a separate worktree for the old version, and copy the case into it |
+| Claude Code | `claude plugin eval <plugin folder> --case <case> --ablation none --trust-plugin --no-publish --json <file>`. Check out the base branch in a separate worktree for the old version, and copy the case into it |
 | Codex | Copy the plugin's `skills/*` into `.agents/skills/` in the throwaway folder, then `codex exec --ephemeral --ignore-user-config --skip-git-repo-check -s read-only "<prompt>"`. Use `-s workspace-write` if the case has to write files |
 | Others | The same as Codex, with your agent's non-interactive command |
 
@@ -37,7 +37,9 @@ Prompts name skills the way Claude Code does, such as `/limit-break:lb3`. Use yo
 
 ### 3. Grade
 
-Apply the fixed checks first. For `llm` criteria, `claude plugin eval` does the judging. Otherwise give the criteria and the outputs to a fresh agent, without saying which version each came from. Then read the outputs yourself.
+A run passes only if every grader in it passes. In the `claude plugin eval` results, that is `passRate`. Do not go by `score` or the exit code, which average the graders and can hide one that always fails.
+
+Apply the fixed checks first. For `llm` criteria, `claude plugin eval` does the judging. Otherwise give the criteria and the outputs to a fresh agent, without saying which version each came from. Then read the outputs yourself, since a judge can be wrong. It sees only what the grader file tells it, so prefer fixed checks where one will do.
 
 It passes when the new version passes at least two of three runs in every case, and does no worse than the old one. A case for new or fixed behavior should fail on the old version. If it passes there too, the case does not show that your change did anything: fix the case, or say so in the PR.
 
