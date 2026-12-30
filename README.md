@@ -45,5 +45,6 @@ Commands are written the way Claude Code takes them. In Codex, type `$` instead 
 | [`/verify-setup`](experimental/limit-break/skills/verify-setup/SKILL.md) | Creates a project skill that runs the real app and shows whether its features work |
 | [`/lb3-scholar`](experimental/limit-break/skills/lb3-scholar/SKILL.md) | Proves one important property of the code with a formal check |
 | [`/lb3-meteor`](experimental/limit-break/skills/lb3-meteor/SKILL.md) | Finds what a change could break outside its own diff |
+| [`/lb3-mentor`](experimental/limit-break/skills/lb3-mentor/SKILL.md) | Teaches you a topic by asking questions, and tracks your level in each part |
 | [`/unslop`](experimental/limit-break/skills/unslop/SKILL.md) | Rewrites text in plain words, without AI habits |
 | [`/lb3-feedback`](experimental/limit-break/skills/lb3-feedback/SKILL.md) | Opens a pull request that improves limit-break itself |

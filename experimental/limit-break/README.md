@@ -61,11 +61,12 @@ The playbooks use these, and you can call them yourself.
 
 ### On its own
 
-No playbook runs this one. Call it when you want it.
+No playbook runs these. Call them when you want them.
 
 | Skill | What it does |
 |---|---|
 | [`lb3-meteor`](skills/lb3-meteor/SKILL.md) | Finds what a change could break outside its own diff, and proves the one fact that makes it safe |
+| [`lb3-mentor`](skills/lb3-mentor/SKILL.md) | Teaches you a topic by asking questions, one at a time, and tracks your level in each part. Say `save state` to carry on in another session |
 
 ## What to expect
 
@@ -98,4 +99,4 @@ The skills are plain Markdown and name no tools or models. The one exception is 
 
 ## Credits
 
-Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The text here is written from scratch.
+Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The text here is written from scratch, except for `lb3-mentor`. That is adapted from [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) by Jane Street, under the [MIT License](skills/lb3-mentor/LICENSE.md).

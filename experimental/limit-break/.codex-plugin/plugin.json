@@ -1,6 +1,6 @@
 {
   "name": "limit-break",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Experimental. Playbooks for coding agents: type lb3 with a goal and it picks the steps and proves the result.",
   "skills": "./skills/"
 }
