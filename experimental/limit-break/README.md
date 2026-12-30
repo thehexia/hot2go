@@ -60,7 +60,7 @@ The playbooks use these, and you can call them yourself.
 
 ## What to expect
 
-- **It asks before building only when it has to.** If your goal leaves a choice that only you can make, `/lb3` interviews you first. Otherwise it states its assumptions and starts. For a rough idea, run `/lb3-charge <idea>` yourself: it stops at the brief.
+- **It asks before building only when it has to.** If your goal leaves a choice that only you can make, `/lb3` interviews you first. If the goal looks like several PRs, it offers to write a plan for you to review first. Otherwise it states its assumptions and starts. For a rough idea, run `/lb3-charge <idea>` yourself: it stops at the brief.
 - **It opens PRs without asking.** It stops only before steps that cannot be undone, such as deploying or deleting data. It never merges.
 - **It works in its own git worktree,** so your checkout stays as it is and several sessions can run at once. After the merge, `/lb3 clean up worktrees` removes the old ones.
 - **Subagents write the code** and the main agent reviews it. Tiny edits are made directly.

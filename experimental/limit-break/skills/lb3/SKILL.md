@@ -14,8 +14,9 @@ If no goal was given, ask for one and stop.
 ## Start
 
 1. Pick the playbook and read it in full. Read [references/agents.md](references/agents.md) before starting the first subagent.
-2. Open with a short message: the goal in your own words, the playbook, and the **done check**, which is something you can run or observe that passes or fails.
-3. Put the playbook's steps in your task list, if you have one, and work through them in order. Before the first change to a file, follow [Where to work](#where-to-work).
+2. **Offer a plan first** when you are about to build and the goal looks like it needs several PRs. Ask this straight away, before you study the code or write anything: does the user want a [multi-phase plan](playbooks/multi-phase-plan.md) to review first, or should you start building? Recommend one and say why. Then wait for the answer. An agreed brief is not a plan, so still offer. Skip the offer when the user has already chosen, a plan exists, or the user is away or about to leave.
+3. Open with a short message: the goal in your own words, the playbook, and the **done check**, which is something you can run or observe that passes or fails.
+4. Put the playbook's steps in your task list, if you have one, and work through them in order. Before the first change to a file, follow [Where to work](#where-to-work).
 
 | Playbook | Use it when |
 |---|---|
@@ -65,7 +66,7 @@ Before building, group the work into PRs and list them in your task list. For ea
 
 ## Pausing
 
-Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create branches, commit, push those branches and open PRs. Do not stop to ask about work that can be undone, except for the questions `lb3-charge` finds before building. Choose, then say what you chose and why.
+Typing `lb3` is the user's request to work in a worktree, and their go-ahead to create branches, commit, push those branches and open PRs. Do not stop to ask about work that can be undone, except to [offer a plan](#start) and for the questions `lb3-charge` finds before building. Choose, then say what you chose and why.
 
 Always stop and ask before:
 
