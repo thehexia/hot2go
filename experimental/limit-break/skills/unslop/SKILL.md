@@ -26,6 +26,7 @@ If a claim is vague and you do not know the fact behind it, cut it or point it o
 - Say "is" or "has", not "serves as", "acts as" or "boasts".
 - Say the literal thing instead of a metaphor. Name the part, the action or the number.
 - Call each thing by one name throughout.
+- Do not use a label the reader has not seen, such as a name you made up while working or "option B". Say what it is instead. If you do not know what it means, point it out.
 
 ## Sentences
 
@@ -36,6 +37,9 @@ If a claim is vague and you do not know the fact behind it, cut it or point it o
 - Say how much or how, in place of "significantly", "greatly" or "easily".
 - One "may" or "probably" is enough for one doubt.
 - Say who believes or found something, or leave it out.
+- When "this", "that" or "it" could mean two things, name the one you mean.
+- State the fact without staging it. Cut "Here's the thing:", "The fix?" and one-line paragraphs written for effect.
+- Do not vouch for yourself. Cut "honestly", "to be clear" and "I checked carefully". Say what you checked and what you found, if you know.
 - Give as many items as there are. Do not round up to three.
 - Keep the small words. Notes with the articles and verbs removed are harder to read, not shorter.
 
