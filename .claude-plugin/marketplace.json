@@ -3,6 +3,7 @@
   "owner": { "name": "hot2go" },
   "plugins": [
     { "name": "factory", "source": "./made-to-order", "description": "OpenSpec software factory" },
-    { "name": "limit-break", "source": "./experimental/limit-break", "description": "Experimental. Playbooks for coding agents, started with /lb3" }
+    { "name": "limit-break", "source": "./experimental/limit-break", "description": "Experimental. Playbooks for coding agents, started with /lb3" },
+    { "name": "extract-rules", "source": "./experimental/extract-rules", "description": "Experimental. Finds the business rules in existing code, with the bugs and security problems around them" }
   ]
 }

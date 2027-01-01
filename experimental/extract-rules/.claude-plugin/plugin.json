@@ -1,0 +1,6 @@
+{
+  "name": "extract-rules",
+  "version": "0.1.0",
+  "description": "Experimental. Finds the business rules in existing code and writes them as testable cards, with the bugs, security problems and risky tech debt found on the way.",
+  "license": "Apache-2.0"
+}

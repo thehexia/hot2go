@@ -13,6 +13,7 @@ Plugins under `experimental/` are unfinished and may change or be removed at any
 | Directory | Description |
 |---|---|
 | [`experimental/limit-break/`](experimental/limit-break/) | The `limit-break` plugin, meant to work with any coding agent. `/lb3 <goal>` picks a playbook and follows it through to verified work. |
+| [`experimental/extract-rules/`](experimental/extract-rules/) | The `extract-rules` plugin, a single skill that finds the business rules in existing code, and the bugs and security problems around them. |
 
 ## Skills
 
@@ -48,3 +49,9 @@ Commands are written the way Claude Code takes them. In Codex, type `$` instead 
 | [`/lb3-mentor`](experimental/limit-break/skills/lb3-mentor/SKILL.md) | Teaches you a topic by asking questions, and tracks your level in each part |
 | [`/unslop`](experimental/limit-break/skills/unslop/SKILL.md) | Rewrites text in plain words, without AI habits |
 | [`/lb3-feedback`](experimental/limit-break/skills/lb3-feedback/SKILL.md) | Opens a pull request that improves limit-break itself |
+
+### extract-rules (experimental)
+
+| Skill | What it does |
+|---|---|
+| [`/extract-rules`](experimental/extract-rules/skills/extract-rules/SKILL.md) | Finds the business rules in existing code and writes them as testable cards, and flags bugs, security problems and risky tech debt on the way |
